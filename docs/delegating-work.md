@@ -27,8 +27,8 @@ Rule of thumb: if you can write the definition of done in a sentence and
 
 ## Why it's safe now
 
-- Every delegated run follows the [`new-feature`](../.claude/skills/new-feature/SKILL.md)
-  loop: branch from `development` → implement → `yarn verify` → open a PR.
+- Every delegated run follows the workflow in `AGENTS.md`: a branch per spec from `development`
+  → implement → `yarn verify` → open a PR into `development`.
 - `yarn verify` (lint → check-types → test) is the local gate; CI re-runs it
   affected-only, plus e2e and bundle-size.
 - `main` is protected — nothing merges without green CI and your review.
@@ -38,7 +38,7 @@ Rule of thumb: if you can write the definition of done in a sentence and
 ## How to delegate
 
 - **Ad-hoc:** start a Claude Code remote/background run with a bounded task; it
-  works the `new-feature` loop and opens a PR.
+  works one spec on its own branch and opens a PR into `development`.
 - **Recurring:** schedule a routine (e.g. a weekly dependency-bump PR) so the
   chore runs itself and lands a PR for review.
 - **Review + approve (squash) from your phone** once CI is green.

@@ -67,24 +67,24 @@ and on your host, set the same values as secrets.
 
 ## Common commands
 
-| Command | What it does |
-|---|---|
-| `yarn dev` | Run everything in dev (Turbo) |
-| `yarn workspace @repo/web dev` | Next.js app only (port 3000) |
-| `yarn workspace @repo/sanity dev` | Sanity Studio |
-| `yarn verify` | **Definition of done:** lint → check-types → test (cached) |
-| `yarn verify:affected` | Same, but only packages changed since `main` (fast loop) |
-| `yarn lint` | Lint (type-aware ESLint, errors fail) |
-| `yarn check-types` | TypeScript check across workspaces (cached) |
-| `yarn test` | Unit/component tests (Vitest) |
-| `yarn workspace @repo/web test:e2e` | Playwright e2e |
-| `yarn workspace @repo/web build` | Production build |
-| `yarn workspace @repo/sanity types:generate` | Regenerate Sanity types |
-| `yarn init:project` | Scaffold a new project from this template |
-| `turbo gen component` | Scaffold a UI component (folder, test, index, exports) |
-| `turbo gen view --args <feature>` | Scaffold a page/view + route + dictionary keys |
-| `turbo gen section --args <name>` | Scaffold a Sanity section + register it |
-| `turbo gen data-source --args <name>` | Scaffold a data-layer source + export |
+| Command                                      | What it does                                               |
+| -------------------------------------------- | ---------------------------------------------------------- |
+| `yarn dev`                                   | Run everything in dev (Turbo)                              |
+| `yarn workspace @repo/web dev`               | Next.js app only (port 3000)                               |
+| `yarn workspace @repo/sanity dev`            | Sanity Studio                                              |
+| `yarn verify`                                | **Definition of done:** lint → check-types → test (cached) |
+| `yarn verify:affected`                       | Same, but only packages changed since `main` (fast loop)   |
+| `yarn lint`                                  | Lint (type-aware ESLint, errors fail)                      |
+| `yarn check-types`                           | TypeScript check across workspaces (cached)                |
+| `yarn test`                                  | Unit/component tests (Vitest)                              |
+| `yarn workspace @repo/web test:e2e`          | Playwright e2e                                             |
+| `yarn workspace @repo/web build`             | Production build                                           |
+| `yarn workspace @repo/sanity types:generate` | Regenerate Sanity types                                    |
+| `yarn init:project`                          | Scaffold a new project from this template                  |
+| `turbo gen component`                        | Scaffold a UI component (folder, test, index, exports)     |
+| `turbo gen view --args <feature>`            | Scaffold a page/view + route + dictionary keys             |
+| `turbo gen section --args <name>`            | Scaffold a Sanity section + register it                    |
+| `turbo gen data-source --args <name>`        | Scaffold a data-layer source + export                      |
 
 ## Project structure
 
@@ -101,7 +101,7 @@ packages/
 docs/
   init-checklist.md       New-repo setup checklist
   component-guidelines.md Component/view/section structure conventions
-  react-guidelines.md     React engineering guidelines
+  react-guidelines.md     How the global react-guidelines skill applies here
   delegating-work.md      What to hand to async/remote runs vs keep at the keyboard
 ```
 
@@ -110,11 +110,12 @@ docs/
 - **Structure:** follow [`docs/component-guidelines.md`](docs/component-guidelines.md)
   for component/view/section/layout layout (folder + `.styles.ts` + `index.ts`,
   `_components/` sections, `.queries.ts`, Suspense composition, route handlers).
-- **React:** follow [`docs/react-guidelines.md`](docs/react-guidelines.md). The
-  enforceable rules are wired into ESLint; the rest is in that guide (load on
-  demand via the `react-guidelines` skill).
-- **Branching:** `main` is protected — work on `development`, open a PR. CI must
-  pass before merge.
+- **React:** the global `react-guidelines` skill, then
+  [`docs/react-guidelines.md`](docs/react-guidelines.md) for how it applies here. The
+  enforceable rules are wired into ESLint.
+- **Branching:** a branch per spec from `development`, a PR into `development`; a
+  release is a PR from `development` into `main` (protected). CI must pass before
+  merge. See `AGENTS.md` and `~/.agents/skills/WORKFLOW.md`.
 - **Fast checks:** CI runs `--affected` (only changed packages + dependents).
   Enable [Turbo remote caching](https://vercel.com/docs/monorepos/remote-caching)
   for instant cross-machine cache hits: add a repo **secret** `TURBO_TOKEN` and

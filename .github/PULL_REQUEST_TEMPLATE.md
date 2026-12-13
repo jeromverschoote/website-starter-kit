@@ -9,7 +9,7 @@
 
 ## Checklist
 
-- [ ] `yarn verify` passes (lint → check-types → test)
+- [ ] `yarn verify` passes (lint → check-types → test), and `/gate diff` once `/gate setup` ran
 - [ ] Repeatable units scaffolded with `turbo gen` (component / view / section / data-source) where applicable — not hand-rolled
 - [ ] Follows [`docs/component-guidelines.md`](../docs/component-guidelines.md) and [`docs/react-guidelines.md`](../docs/react-guidelines.md)
 - [ ] Tests added/updated; coverage thresholds met
