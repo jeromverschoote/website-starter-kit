@@ -29,8 +29,8 @@ a `styles` object). Never write Tailwind strings inline.
 ```ts
 // hero-section.styles.ts
 const styles = {
-  container: 'flex min-h-screen flex-col items-center justify-center gap-4 p-8',
-  heading: 'text-4xl font-bold',
+  container: "flex min-h-screen flex-col items-center justify-center gap-4 p-8",
+  heading: "text-4xl font-bold",
 };
 
 export default styles;
@@ -38,7 +38,7 @@ export default styles;
 
 ```tsx
 // hero-section.tsx
-import { styles } from '.';
+import { styles } from ".";
 
 const HeroSection = () => <section className={styles.container}>...</section>;
 ```
@@ -58,8 +58,8 @@ component-name/
 
 ```ts
 // index.ts
-export { default } from './component-name';
-export { default as styles } from './component-name.styles';
+export { default } from "./component-name";
+export { default as styles } from "./component-name.styles";
 ```
 
 Scaffold one with `turbo gen component` (see the `scaffold` skill) — it creates
@@ -85,9 +85,9 @@ Each section is an `async` server component that owns its Sanity fetch. Data is
 never passed down from the page — sections fetch independently.
 
 ```tsx
-import sanity from '@repo/data/sanity';
+import sanity from "@repo/data/sanity";
 
-import { getDictionary, type TLocale } from 'config/i18n';
+import { getDictionary, type TLocale } from "config/i18n";
 
 type TProps = { params: Promise<{ locale: TLocale }> };
 
@@ -109,6 +109,7 @@ const HeroSection = async (props: TProps) => {
 ```
 
 Rules:
+
 - `sanity.get<T>()` returns `[Error | undefined, T[] | undefined]` — always
   destructure as `[error, data]`.
 - Log errors with `console.error(JSON.stringify(error))` — never throw.
@@ -181,6 +182,6 @@ Each `app/[locale]/` route segment delegates to a layout in `layouts/`:
 
 - No preemptive `useMemo` / `useCallback` / `React.memo` — only after profiling.
 - Use `@repo/ui/link` (or `next/link`) for navigation; `@repo/ui/button` for CTAs.
-- Wrap distinct UI regions in an `ErrorBoundary` (see `react-guidelines.md` Ch. 16).
+- Wrap distinct UI regions in an `ErrorBoundary` (the `react-guidelines` skill, ch. 16).
 - Server actions live in `actions/<name>/`: validate → side effects → typed,
   locale-aware response (see `actions/submit-form` for the shape).

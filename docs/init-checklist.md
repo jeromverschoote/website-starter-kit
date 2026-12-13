@@ -13,11 +13,13 @@ maps to a real placeholder, secret, or config in the codebase.
 > fallback.
 
 ## 1. Environment
+
 - [ ] Copy [`.env.example`](../.env.example) → `.env` and
       [`apps/sanity/.env.example`](../apps/sanity/.env.example) → `apps/sanity/.env`,
       then fill in values. (`.env` is already gitignored.)
 
 ## 2. Project identity
+
 - [ ] Rename `"name"` in [`package.json`](../package.json) (`website-starter-kit` → your project).
 - [ ] Replace the `"Starter"` title / `appleWebApp` defaults in [`apps/web/src/app/layout.ts`](../apps/web/src/app/layout.ts).
 - [ ] Replace the placeholder sitemap slugs `['about', 'contact']` in [`apps/web/src/app/sitemap.ts`](../apps/web/src/app/sitemap.ts).
@@ -25,17 +27,20 @@ maps to a real placeholder, secret, or config in the codebase.
 - [ ] Add a `README.md` (the template has none).
 
 ## 3. Sanity CMS
+
 - [ ] Create a Sanity project; set `SANITY_STUDIO_PROJECT_ID` (+ dataset, defaults to `production`) in both `.env` files.
 - [ ] Set `SANITY_REVALIDATE_SECRET` for ISR webhooks.
 - [ ] Generate types: `yarn workspace @repo/sanity types:generate`.
 
 ## 4. Integrations (fill if used, otherwise remove the code paths)
+
 - [ ] Analytics: `NEXT_PUBLIC_POSTHOG_KEY`/`_HOST`, `GOOGLE_TAG_MANAGER_ID`, `GOOGLE_ANALYTICS_ID`.
 - [ ] Contact form: `NOTION_API_TOKEN`, `NOTION_CONTACT_REQUESTS_DATABASE_ID`, `SLACK_WEBHOOK_URL`.
 - [ ] Rate limiting: `UPSTASH_REDIS_REST_URL`/`_TOKEN`.
 - [ ] API auth: `NEXT_WEBHOOK_API_TOKEN`, `API_ACCESS_TOKEN`.
 
 ## 5. CI & repo protection (per-repo — does NOT carry over from the template)
+
 - [ ] Add **GitHub Actions secrets** for everything CI needs to install/build:
       `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_DATASET_ID`, plus any build-time
       vars listed in `turbo.json`'s `globalEnv`.
@@ -58,10 +63,17 @@ maps to a real placeholder, secret, or config in the codebase.
   ```
 
 ## 6. Install & verify a green baseline
+
 - [ ] `yarn install` (runs `husky` via `prepare`, wiring up the pre-push hook).
 - [ ] `yarn verify` — the single "done" gate (lint → check-types → test).
 - [ ] `yarn workspace @repo/web build` (also covered by the CI bundle-size job).
 - [ ] Re-baseline the bundle budget in `apps/web/.size-limit.json` (currently `2.35 MB`) once the app's real size is known.
 
-## 7. Fill the empty gates
+## 7. Agent workflow
+
+- [ ] Create the five triage labels: `for l in needs-triage needs-info ready-for-agent ready-for-human wontfix; do gh label create "$l" --color ededed --force; done`.
+- [ ] Run `/gate setup` once staging exists; it writes `.claude/gate.md`.
+
+## 8. Fill the empty gates
+
 - [ ] Add real Playwright specs under `apps/web/src/test/e2e/` — the e2e gate currently passes vacuously (`--pass-with-no-tests`).
