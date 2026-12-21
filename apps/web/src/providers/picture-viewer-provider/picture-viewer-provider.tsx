@@ -114,9 +114,8 @@ const PictureViewerProvider: FC<TProps> = (props) => {
               <Image
                 src={pictures[selector as number]?.asset.url as string}
                 alt=""
-                layout="fill"
-                objectFit="contain"
-                className="pointer-events-none translate-y-10 sm:translate-y-0"
+                fill
+                className="pointer-events-none translate-y-10 object-contain sm:translate-y-0"
               />
             )}
 
